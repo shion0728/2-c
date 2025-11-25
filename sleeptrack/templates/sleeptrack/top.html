@@ -1,0 +1,30 @@
+{% extends 'sleeptrack/base.html' %}
+{% block title %}トップ - SleepTrack{% endblock %}
+{% block content %}
+<div class="home-hero">
+    <div class="hero-inner">
+        <div class="hero-left">
+            <h1>睡眠統計</h1>
+            <p class="hero-sub">あなたの睡眠データを見やすく解析します</p>
+        </div>
+        <div class="hero-right">
+            <a class="btn-measure" href="{% url 'measure' %}">+ 睡眠測定 +</a>
+        </div>
+    </div>
+</div>
+
+<div class="home-cards">
+    <div class="card-block">
+        <div class="card-title">平均睡眠時間</div>
+        <div class="card-body">7:20時間</div>
+    </div>
+    <div class="card-block">
+        <div class="card-title">平均睡眠効率</div>
+        <div class="card-body">85%</div>
+    </div>
+    <div class="card-block">
+        <div class="card-title">記録グラフ</div>
+        <div class="card-body"><img src="/static/sleeptrack/sample-graph.png" alt="graph" style="max-width:100%"></div>
+    </div>
+</div>
+{% endblock %}

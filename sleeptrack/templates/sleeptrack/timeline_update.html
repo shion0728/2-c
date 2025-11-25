@@ -1,0 +1,48 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}日記を編集 - NERUKA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="profile-container"> <h1>タイムライン（編集）</h1>
+
+    <form method="post" class="profile-form">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <p class="delete-confirm-text">
+                入力内容にエラーがあります。確認してください。
+            </p>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="id_title">タイトル</label>
+            <input type="text" id="id_title" name="title" value="{{ record.title }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="id_content">コメント</label>
+            <textarea id="id_content" name="content" rows="10" required>{{ record.content }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">日記を編集</button>
+            
+            <a href="{% url 'timeline' %}" class="btn-secondary">キャンセル</a>
+        </div>
+        
+    </form>
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+    <script>
+        lucide.createIcons();
+    </script>
+{% endblock %}

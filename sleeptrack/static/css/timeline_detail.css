@@ -1,0 +1,99 @@
+/* --- 日記詳細のコンテナ --- */
+.timeline-container .page-header {
+    text-align: center;
+}
+
+/* カードヘッダーのユーザー情報 */
+.card-header .user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.user-icon-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+/* カード本文の <p> の色を修正 */
+.diary-card .card-body p {
+    color: var(--text-color); /* デフォルトの--text-mutedから変更 */
+}
+
+/* --- いいねボタン (たたき台のCSSを流用・調整) --- */
+.like-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.like-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.1s ease-out, color 0.1s ease-out;
+    transform-origin: center;
+    display: flex; /* アイコンを中央に */
+    align-items: center;
+}
+.like-button:hover {
+    transform: scale(1.1);
+}
+.like-icon {
+    width: 20px;
+    height: 20px;
+}
+/* いいね済み (filled) のスタイル */
+.like-button.liked .like-icon {
+    fill: #ef4444; /* Red-500 */
+    color: #ef4444; /* Red-500 */
+    animation: pulse 0.3s;
+}
+/* 未いいね (outline) のスタイル */
+.like-button.not-liked .like-icon {
+    fill: none;
+    color: var(--text-muted); /* 変更 */
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+/* いいねカウント */
+.like-count {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+.like-button.liked + .like-count {
+    color: #ef4444; /* いいねしたらカウントも赤く */
+}
+
+/* --- 戻るボタン --- */
+.back-link-container {
+    margin-top: 25px;
+    text-align: right;
+}
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* デバッグ用 */
+.auth-message {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 20px;
+}

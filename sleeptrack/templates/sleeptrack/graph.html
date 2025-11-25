@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>睡眠状態グラフ - SleepTrack</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'css/graph.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="graph-container">
+        <h1 class="graph-title">睡眠状態グラフ</h1>
+        <p class="graph-description">録音データをもとに解析された睡眠状態の推移グラフ</p>
+
+        <canvas id="sleepChart" class="sleep-chart"></canvas>
+
+        <div class="graph-actions">
+            <a href="{% url 'top' %}" class="btn-secondary">← ダッシュボードに戻る</a>
+        </div>
+    </div>
+
+    <script id="sleep-data" type="application/json">{{ analysis_json|safe }}</script>
+    <script src="{% static 'sleeptrack/graph.js' %}"></script>
+</body>
+</html>

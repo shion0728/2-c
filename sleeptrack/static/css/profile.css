@@ -1,0 +1,243 @@
+/* --- プロフィールのコンテナ --- */
+.profile-container {
+    padding: 20px 15px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.profile-container h1 {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- フォーム --- */
+.profile-form {
+    max-width: 450px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+/* 画像アップロード */
+.profile-image-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.image-label {
+    cursor: pointer;
+}
+.profile-image {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 4px solid var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    object-fit: cover;
+    transition: transform 0.2s;
+}
+.profile-image:hover {
+    transform: scale(1.05);
+}
+#profileImageInput {
+    display: none;
+}
+.image-caption {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+/* フォームグループ */
+.form-group, .form-group-inline {
+    margin-bottom: 25px;
+}
+.form-group label, .form-group-inline label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 16px;
+}
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+/* 横並びのフォーム (年齢・身長・体重) */
+.form-group-inline {
+    display: flex;
+    align-items: baseline;
+}
+.form-group-inline label {
+    flex-basis: 60px; /* "体重" が入る幅 */
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+.form-group-inline input {
+    flex-grow: 1;
+    padding: 14px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 16px;
+}
+.form-group-inline input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+.form-group-inline span {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-left: 10px;
+}
+
+/* ボタン */
+.form-actions {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-secondary {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* --- Cropper モーダル --- */
+.crop-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+.crop-modal.hidden {
+    display: none;
+}
+.modal-content {
+    background: #23114a; /* 暗い紫 */
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--primary-color);
+    max-width: 90vw;
+    width: 500px;
+}
+.modal-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.img-container {
+    max-height: 60vh;
+    overflow: hidden;
+    background: #000;
+}
+#imageToCrop {
+    max-width: 100%;
+}
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* --- 追加: ユーザー名フィールド、プレビュー、エラー表示の微調整 --- */
+.form-error {
+    color: #ff6b6b;
+    background: rgba(255,107,107,0.06);
+    border: 1px solid rgba(255,107,107,0.14);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#id_username {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: rgba(0,0,0,0.04);
+    color: var(--text-color);
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+#profileImagePreview {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(0,0,0,0.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    display: block;
+    margin-top: 8px;
+}
+
+/* フォーム全体を少し広げ、カード感を出す */
+.profile-form {
+    max-width: 640px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(18,18,30,0.08);
+}
+
+/* ボタンのホバー効果 */
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.btn-secondary:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .profile-form { padding: 18px; }
+    .profile-image { width: 96px; height: 96px; }
+    #profileImagePreview { width: 72px; height: 72px; }
+}

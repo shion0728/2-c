@@ -1,0 +1,50 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}睡眠測定 - SleepTrack{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/measure.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="measure-container">
+    <h1 class="page-header">睡眠測定</h1>
+    <p class="page-description">スマホやPCのマイクを使って録音し、睡眠解析を開始します。</p>
+
+    <div class="rec-controls">
+        <button id="startBtn" class="btn-primary">録音開始</button>
+        <button id="stopBtn" class="btn-secondary" disabled>録音停止</button>
+    </div>
+
+    <div class="status-message" id="statusMessage">録音準備中…</div>
+
+    <form id="uploadForm" method="post" enctype="multipart/form-data" action="{% url 'upload' %}">
+        {% csrf_token %}
+        <input id="audioInput" type="file" name="audio" hidden>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'sleeptrack/record.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const statusMessage = document.getElementById('statusMessage');
+
+    startBtn.addEventListener('click', () => {
+        statusMessage.textContent = '録音中…';
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+    });
+
+    stopBtn.addEventListener('click', () => {
+        statusMessage.textContent = '録音停止しました。アップロード中…';
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    });
+});
+</script>
+{% endblock %}

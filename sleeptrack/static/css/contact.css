@@ -1,0 +1,120 @@
+ 
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+        }
+ 
+/* === コンテンツ全体の中央寄せ === */
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 横方向中央 */
+    justify-content: center; /* 縦方向中央 */
+    min-height: 80vh;
+    width: 100%;
+}
+ 
+/* === フォーム全体 === */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem 3rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    width: 90%;
+    max-width: 500px;
+}
+ 
+/* === ラベルと入力フィールドのセット === */
+.form-group {
+    width: 100%;
+}
+ 
+/* === 入力フィールドの共通スタイル === */
+.input-field {
+    background-color: white;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid #d1d5db;
+    transition: all 0.2s;
+    resize: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+.input-field:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.4);
+    border-color: #7c3aed;
+}
+ 
+/* === 送信ボタンのグラデーション === */
+.btn-action {
+    background: linear-gradient(to right, #6d28d9, #9333ea);
+    transition: all 0.2s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    display: inline-block;
+    width: 80%;
+    max-width: 300px;
+}
+.btn-action:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+.btn-action:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+ 
+/* === ラベル === */
+.label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+ 
+/* === ページタイトル === */
+.page-title {
+    color: white;
+    font-size: 2.25rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+ 
+/* === カスタムアラート === */
+.custom-alert {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    color: white;
+}
+ 
+/* === レスポンシブ対応 === */
+@media (max-width: 640px) {
+    .contact-form {
+        padding: 1.5rem;
+    }
+    .btn-action {
+        width: 100%;
+        font-size: 1.1rem;
+    }
+}
+ 

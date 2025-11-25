@@ -1,0 +1,227 @@
+/* --- タイムラインのコンテナ --- */
+.timeline-container {
+    padding: 20px 15px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+.page-header h1 {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.page-header .tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.tab-active, .tab-inactive {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.tab-active {
+    background: var(--primary-color);
+    color: var(--text-color);
+}
+.tab-inactive {
+    background: var(--card-bg);
+    color: var(--text-muted);
+}
+.tab-inactive:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 日記を書くボタン */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* --- 日記カード --- */
+.diary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.diary-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.diary-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+}
+.user-name {
+    font-weight: bold;
+    color: var(--text-color);
+}
+.post-date {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.diary-card .card-body {
+    padding: 15px;
+}
+.card-body h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.card-body p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+.diary-card .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-top: 1px solid var(--border-color);
+}
+.like-count {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.btn-follow {
+    background: none;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-follow:hover {
+    background: var(--primary-color);
+    color: var(--text-color);
+}
+
+/* --- 日記が0件の場合 --- */
+.no-posts-message {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-muted);
+    background: var(--card-bg);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+}
+/* (ファイルの一番下に追加) */
+
+/* --- ページヘッダーの説明文の調整 --- */
+.timeline-container .page-header p {
+    margin-bottom: 20px; /* 説明文とタブの間の余白 */
+    text-align: center;  /* (共通CSSで指定済みだが念のため) */
+}
+
+.card-footer {
+    /* ... 既存のスタイル ... */
+    /* ★ 左右に振り分けるために justify-content を変更 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+.btn-edit, .btn-delete {
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.btn-edit {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+.btn-edit:hover {
+    background: var(--primary-color);
+    color: var(--text-color);
+}
+.btn-delete {
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+}
+.btn-delete:hover {
+    background: #ff4d4d;
+    color: var(--text-color);
+}
+
+/* (ファイルの一番下に追加) */
+
+/* カードフッターのレイアウト */
+.diary-card .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* 編集・削除ボタンのコンテナ */
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* 編集・削除ボタンの共通スタイル */
+.btn-edit, .btn-delete {
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.btn-edit {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+.btn-edit:hover {
+    background: var(--primary-color);
+    color: var(--text-color);
+}
+.btn-delete {
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+}
+.btn-delete:hover {
+    background: #ff4d4d;
+    color: var(--text-color);
+}

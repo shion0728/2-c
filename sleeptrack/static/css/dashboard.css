@@ -1,0 +1,208 @@
+.dashboard-container {
+padding: 20px 15px;
+max-width: 900px;
+margin: 0 auto;
+/* コンテナ内の要素を中央寄せにする */
+text-align: center;
+position: relative; /* 共通アイコンの基準 */
+}
+
+/* .page-header (common.css) の中央寄せを指定 */
+.dashboard-container .page-header {
+text-align: center;
+}
+
+/* --- セクション共通 --- */
+.summary-section {
+margin-bottom: 30px;
+/* ボタンを中央寄せにするため 'center' に変更 */
+text-align: center;
+}
+.other-stats {
+margin-bottom: 30px;
+/* こちらは 'left' のままでOK */
+text-align: left;
+}
+
+.summary-section h2,
+.other-stats h2 {
+font-size: 20px;
+margin-bottom: 5px;
+text-align: center;
+}
+
+.sleep-card {
+/* .summary-section が center になったので、
+    カードの中身は left に戻す */
+text-align: left;
+}
+
+.summary-section p {
+font-size: 14px;
+color: var(--text-muted);
+margin-bottom: 20px;
+text-align: center;
+}
+
+/* --- 「睡眠を記録」ボタン (コンパクト版) --- */
+.btn-record {
+display: inline-block;
+padding: 14px 28px;
+background: var(--primary-color);
+color: var(--text-color);
+font-size: 16px;
+font-weight: bold;
+text-align: center;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+margin-bottom: 25px;
+text-decoration: none;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-record:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* --- 睡眠カード --- */
+.sleep-card {
+background: var(--card-bg);
+border-radius: 16px;
+border: 1px solid var(--border-color);
+overflow: hidden;
+}
+.sleep-card .card-header {
+padding: 15px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid var(--border-color);
+}
+.sleep-card h3 {
+font-size: 16px;
+}
+.sleep-card .user-name {
+font-size: 12px;
+color: var(--text-muted);
+}
+.sleep-card .card-body {
+padding: 20px;
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+/* --- スコア (円グラフ) --- */
+.sleep-score {
+width: 100px;
+height: 100px;
+position: relative; /* 重ね合わせの基準 */
+flex-shrink: 0; /* 縮まないように */
+}
+
+/* キャンバスを背景として配置 */
+.sleep-score canvas {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 1; /* 背景 */
+}
+
+/* スコアテキストを前面に、中央に配置 */
+.score-text {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+z-index: 2; /* 前景 */
+}
+.score-text strong {
+font-size: 32px;
+color: var(--text-color);
+}
+.score-text span {
+font-size: 14px;
+color: var(--text-muted);
+}
+
+
+/* --- 睡眠データ (リスト) (1項目版) --- */
+.sleep-data {
+list-style: none;
+padding: 0;
+flex: 1;
+
+/* ★ 項目が1つだけになったため、垂直方向に中央寄せ ★ */
+display: flex;
+flex-direction: column;
+justify-content: center;
+gap: 15px;
+}
+.sleep-data li {
+margin-bottom: 0;
+text-align: center; /* ★ 1項目なので中央寄せに */
+}
+.sleep-data li span {
+display: block;
+font-size: 12px;
+color: var(--text-muted);
+}
+.sleep-data li strong {
+font-size: 18px;
+color: var(--text-color);
+}
+.sleep-data li strong small {
+font-size: 12px;
+color: var(--text-muted);
+}
+
+/* --- その他統計 (グリッド) --- */
+.stat-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 15px;
+}
+.stat-item {
+background: var(--card-bg);
+border: 1px solid var(--border-color);
+border-radius: 12px;
+padding: 15px;
+text-align: center;
+}/* --- その他統計 (グリッド) --- */
+.stat-grid {
+display: grid;
+/* ★ 項目が1つだけなので、1fr (1列) に変更 ★ */
+grid-template-columns: 1fr;
+gap: 15px;
+}
+.stat-item p {
+font-size: 13px;
+color: var(--text-muted);
+margin-bottom: 5px;
+}
+.stat-item strong {
+font-size: 20px;
+color: var(--text-muted);
+}
+.stat-item strong small {
+font-size: 12px;
+color: var(--text-muted);
+}
+
+/* (★ .stat-grid .stat-item:nth-child(3) は削除) */
+
+/* 解析エラー */
+.analysis-error {
+margin-top: 15px;
+color: #f1c40f;
+font-size: 13px;
+text-align: center;
+}

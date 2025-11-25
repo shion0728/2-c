@@ -1,0 +1,65 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}AIアドバイス - NERUKA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/ai_advice.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<div class="advice-container">
+    
+
+    <div class="page-header">
+        <h1>AIによる睡眠改善アドバイス</h1>
+        <p>あなたの睡眠データを分析し、アドバイスを行います。</p>
+        <a href="{% url 'top' %}" class="btn-back">ダッシュボードに戻る</a>
+    </div>
+
+    <section class="evaluation-section">
+        <a href="#" class="btn-primary">AIによる評価を実行</a>
+    </section>
+
+    <section class="result-section">
+        <h2>あなたの睡眠判定結果</h2>
+        <div class="score-box">
+            <span>解析結果（最新の録音）</span>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:8px;">
+                <div>
+                    <strong>{{ deep_count }}</strong>
+                    <div>深い睡眠 ({{ deep_pct }}%)</div>
+                </div>
+                <div>
+                    <strong>{{ light_count }}</strong>
+                    <div>浅い睡眠 ({{ light_pct }}%)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="advice-list">
+        <h2>AIによる改善の為のアドバイス</h2>
+        {% if error %}
+            <p class="form-error">解析エラー: {{ error }}</p>
+        {% endif %}
+
+        {% if deep_count == 0 and light_count == 0 %}
+            <article class="advice-card">
+                <h3>データ不足</h3>
+                <p>録音データが見つかりません。録音を行ってから再度評価してください。</p>
+            </article>
+        {% else %}
+            {% for adv in advice_list %}
+                <article class="advice-card">
+                    <p>{{ adv }}</p>
+                </article>
+            {% endfor %}
+        {% endif %}
+
+    </section>
+    
+</div>
+{% endblock %}

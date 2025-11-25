@@ -1,0 +1,101 @@
+/* Global and layout styles matching provided mockup */
+.body-root{
+	font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'メイリオ', 'Meiryo', 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	margin:0; padding:0; color:#fff;
+}
+/* Apply gradient to whole body */
+body{
+	background: linear-gradient(180deg, #6b2fa7 0%, #2f4bb0 100%);
+	min-height: 100vh;
+	margin:0; padding:0; color:#fff;
+}
+.container{max-width:960px;margin:0 auto;padding:20px}
+
+/* Header: white centered band with logo and right LOGIN */
+.site-header{background:transparent;padding:0 0 10px 0}
+.site-header .inner{background:#fff;display:flex;align-items:center;justify-content:center;position:relative;height:80px}
+.logo{font-family: 'Georgia', serif;font-size:36px;letter-spacing:8px;text-decoration:none;color:#111}
+.header-right{position:absolute;right:24px;top:18px}
+.header-right a{color:#111;text-decoration:none;font-weight:700}
+
+/* Main nav (kept but hidden in mockup) */
+.main-nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+.main-nav a{text-decoration:none;color:#333;padding:8px}
+
+/* Cards */
+.cards{display:flex;gap:12px;margin-top:12px}
+.card{display:block;padding:20px;background:#fff;border-radius:8px;text-decoration:none;color:#333;border:1px solid #e6e6e6}
+
+/* Measure controls */
+.rec-controls button{padding:10px 16px;margin-right:8px}
+.advice{background:#fff;padding:16px;border-radius:8px;border:1px solid #e6e6e6;color:#111}
+
+/* Login hero box */
+.login-panel{
+	background: linear-gradient(180deg,#6b2fa7,#2f4bb0);
+	padding:24px;border-radius:6px;width:720px;max-width:95%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;
+}
+
+/* make main act as central container so .login-panel can be placed directly under main */
+main{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	min-height:100vh;
+	padding:0;
+}
+
+/* New panel layout: top boxed area and form fixed to bottom of panel */
+.panel-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:32px;min-height:160px;margin-bottom:18px}
+.panel-form{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.panel-form .form-row{margin-bottom:0}
+.panel-form label{display:block;font-size:14px;margin-bottom:6px;color:rgba(255,255,255,0.95)}
+.panel-form input[type=text],.panel-form input[type=password],.panel-form input[type=number]{width:100%;padding:12px;border-radius:6px;border:0;background:#fff;color:#111}
+.panel-form .btn-primary{display:inline-block;margin-top:6px;padding:12px 28px;background:#ffd300;border-radius:6px;color:#111;font-weight:700;border:none;cursor:pointer;align-self:center}
+.panel-form .help{margin-top:10px;text-align:center;color:rgba(255,255,255,0.8)}
+
+/* Hamburger and nav behavior */
+.hamburger{display:none}
+
+@media (min-width:701px){
+	.hamburger{display:none}
+	.main-nav{display:flex}
+}
+
+@media (max-width:700px){
+	.hamburger{display:block;position:absolute;left:18px;top:20px;background:none;border:0;color:#111;font-size:20px}
+	.main-nav{display:none;flex-direction:column;position:absolute;right:20px;top:60px;padding:0;border-radius:8px;overflow:hidden;width:220px}
+	.main-nav.open{display:flex}
+
+	/* menu item styles matching screenshot */
+	.menu-item{display:block;padding:18px 16px;background:#f7eaf0;color:#333;text-decoration:none;border-bottom:1px solid rgba(0,0,0,0.12);text-align:center;font-weight:600}
+	.menu-item.primary{background:#2f2630;color:#fff;box-shadow:0 6px 12px rgba(0,0,0,0.25);font-size:16px}
+}
+.login-box .btn-primary{display:inline-block;margin-top:12px;padding:14px 36px;background:#ffd300;border-radius:6px;color:#111;font-weight:700;border:none;cursor:pointer}
+.login-box .help{margin-top:18px;text-align:center;color:rgba(255,255,255,0.8)}
+
+/* Responsive */
+@media (max-width:700px){
+	.login-box{padding:28px}
+	.login-box input{width:100%}
+}
+
+/* Chart canvas transparency */
+canvas{background:transparent}
+
+/* Home page hero and cards */
+.home-hero{width:100%;background:linear-gradient(180deg,#6b2fa7,#4a2f87);padding:32px 48px}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto}
+.hero-left h1{color:#fff;margin:0;font-size:36px;letter-spacing:2px}
+.hero-sub{color:rgba(255,255,255,0.95);margin-top:8px;font-size:16px}
+.btn-measure{background:#ffd300;color:#111;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:800;font-size:16px}
+
+.home-cards{max-width:1200px;margin:28px auto;display:flex;flex-direction:column;gap:20px;padding:0 24px}
+.card-block{background:#fff;border-radius:10px;padding:20px;box-shadow:0 10px 24px rgba(0,0,0,0.18);color:#111}
+.card-title{font-weight:800;margin-bottom:10px;font-size:16px}
+.card-body{font-size:15px}
+
+@media (min-width:1600px){
+	.hero-inner{max-width:1600px}
+	.home-cards{max-width:1600px}
+}

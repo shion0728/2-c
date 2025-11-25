@@ -1,0 +1,28 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}削除完了 - NERUKA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="profile-container">
+
+    <div class="success-message-box">
+        <h1>日記を削除しました。</h1>
+        
+        <a href="{% url 'timeline' %}" class="btn-primary">睡眠日記に戻る</a>
+    </div>
+
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+    <script>
+        lucide.createIcons();
+    </script>
+{% endblock %}

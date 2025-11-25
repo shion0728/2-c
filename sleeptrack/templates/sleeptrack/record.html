@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SleepTrack - 録音ページ</title>
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --card: #1b1b1f;
+      --text: #fff;
+      --muted: #aaa;
+      --accent: #a84cff;
+      --accent-light: #ff50f0;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      font-family: 'Helvetica Neue', sans-serif;
+      color: var(--text);
+    }
+
+    header {
+      padding: 20px 15px 10px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      padding: 0 15px 20px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .record-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .record-buttons button {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .record-buttons button:hover {
+      background-color: var(--accent-light);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  睡眠音声を録音
+</header>
+
+<div class="container">
+  <div class="card" style="grid-column: 1 / 3;">
+    <p>録音を開始して、あなたの睡眠中の音を記録しましょう。</p>
+    <div class="record-buttons">
+      <button id="startBtn">録音開始</button>
+      <button id="stopBtn">録音停止</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 SleepTrack Dark Mode
+</footer>
+
+<script>
+  // CSRFトークンをcookieに埋め込む
+  document.cookie = "csrftoken={{ csrf_token }}";
+</script>
+<script src="{% static 'sleeptrack/record.js' %}"></script>
+</body>
+</html>

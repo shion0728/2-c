@@ -1,0 +1,104 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}タイムライン - NERUKA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/timeline.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="timeline-container">
+
+    <div class="page-header">
+        <h1>タイムライン</h1>
+        <p>仲間たちとの交流を日記に書こう</p>
+        
+        <nav class="tabs">
+            <a href="{% url 'timeline' %}?tab=my" 
+               class="{% if current_tab == 'my' %}tab-active{% else %}tab-inactive{% endif %}">
+               睡眠日記
+            </a>
+            <a href="{% url 'timeline' %}?tab=everyone" 
+               class="{% if current_tab == 'everyone' %}tab-active{% else %}tab-inactive{% endif %}">
+               みんなの日記
+            </a>
+        </nav>
+
+<a href="{% url 'timeline_create' %}" class="btn-primary">日記を書く</a>    </div>
+
+    <section class="diary-list">
+        
+        {% for record in records %}
+        <article class="diary-card">
+            <div class="card-header">
+                <span class="user-name">{{ record.user.username }}</span>
+                <span class="post-date">{{ record.created_at|timesince }}前</span>
+            </div>
+            <div class="card-body">
+                <p>{{ record.content|linebreaksbr }}</p>
+            </div>
+            <div class="card-footer">
+                <span class="like-count">❤️ <span id="like-count-{{ record.id }}">{{ record.likes.count }}</span></span>
+
+                {% if user.is_authenticated and user == record.user %}
+                    <a href="{% url 'diary_edit' record.id %}" class="btn-edit">編集</a>
+                    <form action="{% url 'diary_delete' record.id %}" method="post" style="display:inline" onsubmit="return confirm('投稿を削除しますか？');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delete">削除</button>
+                    </form>
+                {% else %}
+                    {% if user.is_authenticated %}
+                        <form class="follow-form" action="{% url 'follow_toggle' record.user.id %}" method="post" style="display:inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-follow">フォロー</button>
+                        </form>
+                        <form class="like-form" data-id="{{ record.id }}" action="{% url 'like_toggle' record.id %}" method="post" style="display:inline">
+                            {% csrf_token %}
+                            <button type="button" class="btn-like" onclick="toggleLike({{ record.id }})">いいね</button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </article>
+
+        {% empty %}
+            <p class="no-posts-message">
+                {% if current_tab == 'my' %}
+                    まだ日記がありません。「日記を書く」から投稿してみましょう！
+                {% else %}
+                    まだ「みんなの日記」はありません。
+                {% endif %}
+            </p>
+        {% endfor %}
+        
+    </section>
+
+</div>
+    {% block extra_js %}
+    <script>
+    function toggleLike(id) {
+        const form = document.querySelector('.like-form[data-id="' + id + '"]');
+        if (!form) return;
+        const action = form.getAttribute('action');
+        const csrfInput = form.querySelector('input[name="csrfmiddlewaretoken"]');
+        const csrf = csrfInput ? csrfInput.value : null;
+        if (!csrf) return;
+
+        fetch(action, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrf,
+                'Accept': 'application/json'
+            }
+        }).then(r => r.json()).then(data => {
+            if (data.count !== undefined) {
+                const el = document.getElementById('like-count-' + id);
+                if (el) el.textContent = data.count;
+            }
+        }).catch(err => console.error(err));
+    }
+    </script>
+    {% endblock %}
+{% endblock %}

@@ -1,0 +1,119 @@
+/* --- ログイン/登録ページ専用のBody設定 --- */
+body.form-page-body {
+    /* common.cssの背景グラデーションをそのまま使う */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* ロゴヘッダー */
+.form-header {
+    margin-bottom: 30px;
+}
+.form-header h1 {
+    font-size: 36px;
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.form-container h2 {
+    font-size: 18px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+/* フォーム */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* フォーム要素間のスペース */
+}
+
+.form-group {
+    text-align: left;
+}
+.form-group label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 16px;
+}
+.form-group input::placeholder {
+    color: #6a6a80;
+}
+
+/* メインボタン */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary-color);
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px; /* 他の要素とのスペース */
+}
+
+/* フォーム下のリンク */
+.form-footer-link {
+    margin-top: 25px;
+}
+.form-footer-link a {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* --- ログアウト完了画面用 --- */
+.logout-message-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+}
+.logout-message-box p {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-color);
+    /* margin-top: 100px; */
+    margin-bottom: 30px;
+}
+
+/* (ログインボタンのスタイル .btn-primary は既にあるはずです) */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}

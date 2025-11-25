@@ -1,0 +1,32 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}{% if editing %}日記を編集する{% else %}日記を書く{% endif %} - NERUKA{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{% if editing %}日記を編集する{% else %}日記を書く{% endif %}</h1>
+    <p>睡眠の感想やメモを書き残しましょう。</p>
+    {% if editing %}
+        <p>編集中の投稿 ID: {{ diary.id }}</p>
+    {% endif %}
+</div>
+
+<div class="form-container">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">{% if editing %}更新する{% else %}投稿する{% endif %}</button>
+            <a href="{% url 'timeline' %}" class="btn-secondary">キャンセル</a>
+        </div>
+    </form>
+    {% if editing %}
+        <form method="post" action="{% url 'diary_delete' diary.id %}" onsubmit="return confirm('投稿を削除しますか？');" style="margin-top:12px;">
+            {% csrf_token %}
+            <button type="submit" class="btn-delete">この投稿を削除する</button>
+        </form>
+    {% endif %}
+</div>
+
+{% endblock %}

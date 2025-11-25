@@ -1,0 +1,8 @@
+SECRET_KEY=your_secret_key
+DEBUG=True
+ALLOWED_HOSTS=localhost
+DB_HOST=db
+DB_NAME=conference_room_db
+DB_USER=user
+DB_PASSWORD=password
+DB_PORT=3306

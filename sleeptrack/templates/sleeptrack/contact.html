@@ -1,0 +1,74 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}お問い合わせ - NERUKA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="max-w-xl mx-auto px-4 py-10">
+<div class="contact-container">
+    <h1 class="page-title">お問い合わせ</h1>
+    <form class="contact-form" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label class="label" for="email">メールアドレス</label>
+            <input type="email" id="email" name="email" class="input-field" placeholder="example@neruka.com">
+        </div>
+
+        <div class="form-group">
+            <label class="label" for="message">お問い合わせ内容</label>
+            <textarea id="message" name="message" class="input-field" rows="4" placeholder="お問い合わせ内容を具体的にお書きください。"></textarea>
+        </div>
+
+        <button type="submit" class="btn-action">内容を送信</button>
+    </form>
+</div></main>
+
+<script type="module">
+const contactForm = document.getElementById('contactForm');
+const submitButton = document.getElementById('submitButton');
+const emailInput = document.getElementById('email');
+const contentInput = document.getElementById('content');
+
+const alertMessage = (message, color) => {
+    const existingAlert = document.getElementById('customAlert');
+    if (existingAlert) existingAlert.remove();
+    const bgColor = color === 'green' ? 'bg-green-600' : color === 'red' ? 'bg-red-600' : 'bg-yellow-600';
+    const alertDiv = document.createElement('div');
+    alertDiv.id = 'customAlert';
+    alertDiv.className = `custom-alert ${bgColor}`;
+    alertDiv.textContent = message;
+    document.body.appendChild(alertDiv);
+    setTimeout(() => alertDiv.remove(), 3000);
+};
+
+const handleSubmit = (event) => {
+    event.preventDefault();
+    const email = emailInput.value.trim();
+    const content = contentInput.value.trim();
+    if (!email || !content) {
+        alertMessage("メールアドレスと内容の両方を入力してください。", "yellow");
+        return;
+    }
+    submitButton.disabled = true;
+    submitButton.textContent = "送信中...";
+    setTimeout(() => {
+        alertMessage("お問い合わせ内容を送信しました。ありがとうございました。", "green");
+        contactForm.reset();
+        submitButton.textContent = "内容を送信";
+        submitButton.disabled = false;
+    }, 1500);
+};
+
+contactForm.addEventListener('submit', handleSubmit);
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+});
+</script>
+{% endblock %}

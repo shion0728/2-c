@@ -1,0 +1,84 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}ダッシュボード - NERUKA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+<div class="page-header">
+    <h1>ダッシュボード</h1>
+    <p>あなたの睡眠統計の概要です。</p>
+</div>
+
+<section class="summary-section">
+    <h2>今日の睡眠</h2>
+    <p>最後の睡眠データを表示しています</p>
+    
+    <a href="{% url 'measure' %}" class="btn-record">睡眠を記録</a>
+    
+    <div class="sleep-card">
+        <div class="card-header">
+            <h3>2025年10月17日</h3>
+            <span class="user-name">（名前なし）</span>
+        </div>
+        
+        <div class="card-body">
+            <div class="sleep-score">
+                <!-- ドーナツチャートを表示（既存の '88 点' エリアを置換） -->
+                <canvas id="scoreDonut" width="100" height="100"></canvas>
+                <script id="analysis-summary" type="application/json">{{ analysis_summary_json|default:'{}'|safe }}</script>
+                <script id="sleep-score" type="application/json">{{ sleep_score|default:88 }}</script>
+                {# analysis_error moved out of the donut area to avoid overlap #}
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <script src="{% static 'sleeptrack/score_donut.js' %}"></script>
+            </div>
+            <ul class="sleep-data">
+                <li>
+                    <span>睡眠時間</span>
+                    <strong>
+                        {% if sleep_hours and sleep_hours > 0 %}
+                            {{ sleep_hours }}<small>時間</small>{{ sleep_minutes }}<small>分</small>
+                        {% else %}
+                            {{ sleep_minutes }}<small>分</small>
+                        {% endif %}
+                    </strong>
+                </li>
+                {% if has_audio %}
+                {% comment %} <li>
+                    <span>就寝時刻</span>
+                    <strong>PM 11:00</strong>
+                </li>
+                <li>
+                    <span>起床時刻</span>
+                    <strong>AM 7:20</strong>
+                </li> {% endcomment %}
+                {% endif %}
+            </ul>
+            <div class="stat-item">
+            <p>記録回数</p>
+            <strong>{{ recording_count }}<small>回</small></strong>
+        </div>
+        </div>
+        
+        </div>
+        {# analysis_error intentionally not displayed to users; keep logs on server if needed #}
+        </div>
+</section>
+
+<section class="other-stats">
+    
+    <div class="stat-grid">
+        {% comment %} <div class="stat-item">
+            <p>記録回数</p>
+            <strong>{{ recording_count }}<small>回</small></strong>
+        </div> {% endcomment %}
+    </div>
+    </section>
+
+</div>
+{% endblock %}

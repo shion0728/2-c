@@ -1,0 +1,202 @@
+:root {
+    --bg-gradient-start: #3a1c71;
+    --bg-gradient-mid: #23114a;
+    --bg-gradient-end: #191035;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-color: #ffffff;
+    --text-muted: #b0aac0;
+    --primary-color: #a84cff;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+ 
+/* --- 2. 全体の基本設定 --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    color: var(--text-color);
+    min-height: 100vh;
+}
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+ 
+/* --- 3. 共通ヘッダー (3カラム・中央ロゴ版) --- */
+.site-header {
+    padding: 15px;
+    background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+    border-bottom: 1px solid #dddddd;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+ 
+.site-header .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* 3カラムレイアウト */
+    max-width: 900px;
+    margin: 0 auto;
+}
+ 
+/* 1. 左側 (SNS) */
+.header-left {
+    flex: 1 0 0; /* 幅を 1/3 取る */
+    display: flex;
+    align-items: center;
+    gap: 12px; /* アイコン間のスペース */
+}
+.sns-icon {
+    color: #555555; /* アイコンの色 (少し濃いグレー) */
+    transition: color 0.2s;
+}
+.sns-icon:hover {
+    color: var(--primary-color); /* ホバーで紫に */
+}
+.sns-icon svg { /* Lucideアイコンのサイズ */
+    width: 22px;
+    height: 22px;
+}
+ 
+/* 2. 中央 (ロゴ) */
+.logo-center {
+    flex: 1 0 0; /* 幅を 1/3 取る */
+    text-align: center; /* 中央寄せ */
+}
+.site-header .logo {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+ 
+/* 3. 右側 (プロフィール・メニュー) */
+.header-right {
+    flex: 1 0 0; /* 幅を 1/3 取る */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* 右寄せ */
+    gap: 15px;
+}
+.site-header .my-profile-link {
+    /* (このテキストリンクは base.html から削除しましたが、念のため) */
+    color: #333333;
+    font-size: 14px;
+    font-weight: 500;
+}
+/* ★ base.html で追加したプロフィール画像用のスタイル ★ */
+.header-profile-link {
+    display: block;
+}
+.profile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+}
+.profile-icon-name {
+    /* (このテキストは base.html から削除しましたが、念のため) */
+    font-size: 12px;
+    color: #555;
+    font-weight: 500;
+}
+.login-link {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 500;
+}
+ 
+/* ハンバーガーボタン (Lucideアイコン用) */
+.hamburger {
+    background: none;
+    border: none;
+    color: #333333;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1; /* アイコンの縦位置調整 */
+}
+.hamburger svg {
+    width: 28px;
+    height: 28px;
+}
+ 
+/* --- 4. ハンバーガーメニュー本体 --- */
+.main-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 10, 30, 0.98);
+    backdrop-filter: blur(10px);
+    padding-top: 80px;
+    z-index: 100;
+}
+.main-nav.open {
+    display: block;
+}
+.main-nav a.menu-item {
+    display: block;
+    color: var(--text-color);
+    font-size: 20px;
+    font-weight: 500;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+/* ★ ログアウトフォームの調整 ★ */
+#logout-form {
+    margin: 0;
+    padding: 0;
+}
+#logout-form .menu-item {
+    border-bottom: none; /* フォーム内のリンクは下線を消す */
+}
+ 
+ 
+/* --- 5. 共通ページヘッダー (全ページで使う) --- */
+.page-header {
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+.page-header h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.page-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+ 
+/* (★ 共通ユーザーアイコン .user-icon-area は
+      base.html から削除されたため、CSSも削除 ★)
+*/
+ 
+/* --- 7. 危険/削除ボタン スタイル --- */
+.btn-danger {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #ff4d4d; /* 強い赤色 */
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+}

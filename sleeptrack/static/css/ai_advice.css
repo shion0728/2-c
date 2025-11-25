@@ -1,0 +1,130 @@
+/* --- AIアドバイスのコンテナ --- */
+.advice-container {
+    padding: 20px 15px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.page-header h1 {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.page-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+.btn-back {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: underline;
+}
+
+/* --- 評価実行ボタン --- */
+.evaluation-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.btn-primary {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--primary-color);
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* --- 判定結果セクション --- */
+.result-section {
+    margin-bottom: 30px;
+}
+.result-section h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.score-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+}
+.score-box span {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+.score-box strong {
+    display: block;
+    font-size: 56px;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 5px 0;
+}
+
+/* --- アドバイスカード --- */
+.advice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.advice-list h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.advice-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+}
+.advice-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.advice-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* 優先度ラベル */
+.card-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+.card-label.high {
+    background: #ff4d4d;
+    color: #fff;
+}
+.card-label.mid {
+    background: #ffab40;
+    color: #000;
+}
+.card-label.low {
+    background: #40c4ff;
+    color: #000;
+}

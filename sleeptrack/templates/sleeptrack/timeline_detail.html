@@ -1,0 +1,125 @@
+{% extends 'sleeptrack/base.html' %}
+{% load static %}
+
+{% block title %}日記詳細 - NERUKA{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/timeline.css' %}">
+    <link rel="stylesheet" href="{% static 'css/timeline_detail.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="timeline-container"> <div class="page-header">
+        <h1>日記詳細</h1>
+    </div>
+
+    <article class="diary-card">
+        
+        <div class="card-header">
+            <div class="user-info">
+                <img id="userIcon" src="https://placehold.co/150x150/808080/FFFFFF/png?text=Icon" alt="User Icon" class="user-icon-small">
+                <span id="userName" class="user-name">{{ record.user.username|default:"ユーザー名" }}</span>
+            </div>
+            <span id="diaryDate" class="post-date">{{ record.uploaded_at|date:"n月j日" }}</span>
+        </div>
+        
+        <div class="card-body">
+            <h3 id="diaryTitle">タイトル：{{ record.title|default:"タイトルなし" }}</h3>
+            <p id="diaryContent">{{ record.content|default:"内容なし"|linebreaksbr }}</p>
+        </div>
+
+        <div class="card-footer">
+            
+            <div class="like-container">
+                <button id="likeButton" class="like-button not-liked">
+                    <i data-lucide="heart" id="likeIcon" class="like-icon"></i>
+                </button>
+                <span id="likeCount" class="like-count">0</span>
+            </div>
+
+            {% if record.user == request.user %}
+            <div id="actionButtons" class="card-actions">
+                <a id="editButton" href="{% url 'timeline_update' record.id %}" class="btn-edit">編集</a>
+                <a id="deleteButton" href="{% url 'timeline_delete' record.id %}" class="btn-delete">削除</a>
+            </div>
+            {% endif %}
+
+        </div>
+    </article>
+
+    <div class="back-link-container">
+        <a href="{% url 'timeline' %}" class="btn-secondary">睡眠日記に戻る</a>
+    </div>
+
+    <p id="authMessage" class="auth-message">認証を待っています...</p>
+
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc, setLogLevel, arrayRemove, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    setLogLevel('Debug');
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+    
+    // ★ Djangoのテンプレートタグで 'record_id' をJSに渡す ★
+    const diaryIdToView = "{{ record.id }}"; 
+
+    let db;
+    let auth;
+    let currentUserId = null;
+    let isAuthReady = false;
+    let currentDiaryData = null;
+
+    // (DOM要素の取得)
+    const profileLink = document.getElementById('profileLink'); // (base.html側には無いのでnullになるがJSは動く)
+    const loginLink = document.getElementById('loginLink'); // (base.html側には無いのでnullになるがJSは動く)
+    const hamburgerBtn = document.getElementById('hamburger'); // (base.html側にあるので動く)
+    const diaryCard = document.querySelector('.diary-card'); // (クラス名で取得)
+    const userNameElement = document.getElementById('userName');
+    const diaryDateElement = document.getElementById('diaryDate');
+    const diaryTitleElement = document.getElementById('diaryTitle');
+    const diaryContentElement = document.getElementById('diaryContent');
+    const likeCountElement = document.getElementById('likeCount');
+    const editButton = document.getElementById('editButton');
+    const deleteButton = document.getElementById('deleteButton');
+    const likeButton = document.getElementById('likeButton');
+    const likeIcon = document.getElementById('likeIcon');
+    const authMessage = document.getElementById('authMessage');
+
+    // (★ たたき台のJS関数 (alertMessage, loadDiaryData, updateLikeUI, toggleLike, updateUIForAuth, initializeFirebase) を...
+    // (★ ...ここにそのまま貼り付け...)
+    // (★ ... (中身が長すぎるため省略) ...)
+    
+    // (たたき台のJSを貼り付けた後、loadDiaryData内の日付フォーマットをDjangoに合わせる)
+    /* const loadDiaryData = async () => {
+        ...
+        // 日付のフォーマット (Django側で表示済みなので、JSでの更新は不要)
+        // const date = data.timestamp ? new Date(data.timestamp.toDate()) : new Date();
+        // diaryDateElement.textContent = `${date.getMonth() + 1}月${date.getDate()}日`;
+        ...
+    };
+    */
+
+    // (たたき台のJSを貼り付けた後、いいねボタンのイベントリスナーを追加)
+    // likeButton.addEventListener('click', toggleLike);
+
+    // (たたき台のJSを貼り付けた後、Firebase初期化を実行)
+    // initializeFirebase();
+
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+    });
+</script>
+{% endblock %}
